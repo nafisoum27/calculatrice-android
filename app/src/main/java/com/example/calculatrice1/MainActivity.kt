@@ -11,6 +11,7 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.pow
+import android.util.Log
 
 class MainActivity : AppCompatActivity() {
 
@@ -154,10 +155,12 @@ class MainActivity : AppCompatActivity() {
                 "×" -> nombres[nombres.size - 1] = nombres.last() * n
                 "÷" -> {
                     if (n == 0.0) {
+                        Log.e("CALC", "Division par zero !")
                         Toast.makeText(this, "Erreur : division par zéro impossible", Toast.LENGTH_LONG).show()
                         return null
                     }
-                    nombres[nombres.size - 1] = nombres.last() / n
+                    Log.d("CALC", "dividende=${nombres.last()}, diviseur=$n")
+                    nombres[nombres.size - 1] = diviser(nombres.last(), n) ?: return null
                 }
                 else -> {          // + ou - : on garde pour la passe 2
                     ops.add(op)
