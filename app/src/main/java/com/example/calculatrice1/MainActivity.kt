@@ -10,6 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.floor
+import kotlin.math.pow
 
 class MainActivity : AppCompatActivity() {
 
@@ -49,7 +50,7 @@ class MainActivity : AppCompatActivity() {
         // Opérateurs
         val operateurs = mapOf(
             R.id.btnAddition to "+", R.id.btnSoustraction to "-",
-            R.id.btnMultiplication to "×", R.id.btnDivision to "÷"
+            R.id.btnMultiplication to "×", R.id.btnDivision to "÷",R.id.btnPuissance to "^"
         )
         for ((id, op) in operateurs) {
             findViewById<Button>(id).setOnClickListener { onOperateur(op) }
@@ -130,7 +131,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Évalue avec les priorités : × et ÷ d'abord, puis + et -
-    private fun evaluer(expr: List<String>): Double? {
+    private fun evaluer(expression: List<String>): Double? {
+        val expr = expression.toMutableList()   // copie modifiable
+
+        var k = expr.lastIndexOf("^")           // position du dernier ^
+        while (k != -1) {                       // -1 = il n'y en a plus
+            val puissance = expr[k - 1].toDouble().pow(expr[k + 1].toDouble())
+            expr[k - 1] = puissance.toString()  // le résultat remplace la base
+            expr.removeAt(k)                    // retire ^
+            expr.removeAt(k)                    // retire l'exposant
+            k = expr.lastIndexOf("^")
+        }
         val nombres = mutableListOf(expr[0].toDouble())
         val ops = mutableListOf<String>()
 
